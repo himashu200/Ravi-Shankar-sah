@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganapat University · Eluru Office</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f8faff;
+      color: #1e2b3a;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* header / nav */
+    .header {
+      background: #0b2a4a;
+      color: white;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #d4a843;
+    }
+
+    .logo h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: #f5d77b;
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: #f0f4fc;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1.05rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: #f5d77b;
+      color: #ffe28c;
+    }
+
+    /* main container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+      flex: 1;
+    }
+
+    /* cards / sections */
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 28px rgba(0, 20, 40, 0.06);
+      border: 1px solid rgba(0,0,0,0.02);
+      transition: 0.2s;
+    }
+
+    .card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      border-left: 6px solid #d4a843;
+      padding-left: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card h3 {
+      font-weight: 600;
+      color: #1f3a57;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.3rem;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .info-item {
+      background: #f2f7ff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      border-left: 5px solid #d4a843;
+    }
+    .info-item i {
+      color: #0b2a4a;
+      width: 2rem;
+      font-size: 1.4rem;
+    }
+    .info-item strong {
+      display: inline-block;
+      min-width: 90px;
+      font-weight: 600;
+      color: #1a334b;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .contact-box {
+      background: #eef4fc;
+      border-radius: 20px;
+      padding: 1.2rem 1.8rem;
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .contact-box i {
+      font-size: 1.8rem;
+      color: #0b2a4a;
+      min-width: 2.2rem;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      margin-top: 0.8rem;
+    }
+    @media (max-width: 720px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    .footer {
+      background: #0b1f30;
+      color: #d3dcec;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border-top: 4px solid #d4a843;
+      margin-top: 1.5rem;
+    }
+    .footer a {
+      color: #f5d77b;
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer .copy {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      background: #d4a84320;
+      color: #0b2a4a;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #d4a84360;
+      display: inline-block;
+    }
+
+    hr {
+      margin: 1.8rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #d4a84380, transparent);
+    }
+
+    .page-section {
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .tab-active {
+      background: #f0f6ff;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+    }
+
+    /* quick contact badge */
+    .whatsapp-badge {
+      background: #1e3a5f;
+      color: white;
+      border-radius: 60px;
+      padding: 0.3rem 1.4rem;
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .whatsapp-badge i {
+      color: #25d366;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <h1>Ganapat <span>University</span></h1>
+    <div style="font-size:0.9rem; opacity:0.8; letter-spacing:0.5px;">Eluru Office · Est. 2008</div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a>
+    <a href="#" data-page="contact"><i class="fas fa-address-card"></i> Contact</a>
+    <a href="#" data-page="privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+    <a href="#" data-page="terms"><i class="fas fa-file-contract"></i> Terms</a>
+  </div>
+</header>
+
+<main class="container" id="mainContainer">
+  <!-- ============ HOME SECTION ============ -->
+  <div id="page-home" class="page-section">
+    <div class="card">
+      <h2><i class="fas fa-university" style="color:#d4a843; margin-right:12px;"></i> Ganapat University · Eluru Office</h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+        <div>
+          <p style="font-size:1.2rem; font-weight:500; color:#1f3a57;">
+            <i class="fas fa-user-tie" style="color:#0b2a4a;"></i> Ravi Shankar Sah
+          </p>
+          <p><span class="badge"><i class="fas fa-briefcase"></i> Tax consultancy · CA Ravi Shankar Sah</span></p>
+        </div>
+        <div class="whatsapp-badge">
+          <i class="fab fa-whatsapp"></i> +91 9781191674
+        </div>
+      </div>
+      <hr />
+      <div class="highlight-grid">
+        <div class="info-item"><i class="fas fa-phone-alt"></i> <strong>Mobile</strong> 9781191674</div>
+        <div class="info-item"><i class="fas fa-envelope"></i> <strong>Email</strong> Caravishankar28@gmail.com</div>
+        <div class="info-item"><i class="fas fa-map-pin"></i> <strong>Address</strong> 721, WARD NO. 2, MORINDA, RUPNAGAR, PUNJAB, Pin 140101</div>
+      </div>
+      <div style="margin-top: 1.2rem; background: #e5effa; padding: 0.8rem 1.8rem; border-radius: 60px; display: inline-block;">
+        <i class="fas fa-building" style="color:#0b2a4a;"></i>  Ganapat University Eluru Office · Punjab
+      </div>
+      <p style="margin-top: 1.6rem; color: #1e3a5f;"><i class="fas fa-graduation-cap" style="color:#d4a843;"></i>  Trusted tax consultancy & academic guidance since 2008</p>
+    </div>
+
+    <!-- quick info -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between;">
+      <div style="background: #ffffff; border-radius: 40px; padding: 0.8rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+        <i class="fas fa-file-invoice" style="color:#0b2a4a;"></i>  Income Tax · GST · Audit
+      </div>
+      <div style="background: #ffffff; border-radius: 40px; padding: 0.8rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+        <i class="fas fa-handshake"></i>  CA Ravi Shankar Sah (Proprietor)
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT SECTION ============ -->
+  <div id="page-contact" class="page-section hidden">
+    <div class="card">
+      <h2><i class="fas fa-address-book" style="color:#d4a843; margin-right:12px;"></i> Contact Us</h2>
+      <p style="margin-bottom: 1rem; font-size: 1.1rem;">Reach out to Ganapat University Eluru Office for tax consultancy & academic support.</p>
+      <div class="contact-row">
+        <div class="contact-box"><i class="fas fa-phone"></i> <span><strong>Mobile</strong><br />+91 9781191674</span></div>
+        <div class="contact-box"><i class="fas fa-envelope"></i> <span><strong>Email</strong><br />Caravishankar28@gmail.com</span></div>
+        <div class="contact-box"><i class="fas fa-map-marker-alt"></i> <span><strong>Address</strong><br />721, WARD NO. 2, MORINDA, RUPNAGAR, PUNJAB, Pin 140101</span></div>
+      </div>
+      <hr />
+      <div style="background: #ecf3fc; border-radius: 24px; padding: 1.2rem 2rem; margin-top: 0.8rem;">
+        <p><i class="fas fa-clock" style="color:#0b2a4a;"></i>  Office hours: Mon–Sat 9:30 AM – 6:00 PM (by appointment)</p>
+        <p><i class="fas fa-user-circle"></i>  Proprietor: <strong>CA Ravi Shankar Sah</strong> (Ravi Shankar sah)</p>
+      </div>
+      <div style="margin-top: 1.5rem; background: #d4a84310; padding: 0.8rem 1.8rem; border-radius: 40px; border: 1px dashed #d4a843;">
+        <i class="fas fa-building" style="color:#0b2a4a;"></i>  Ganapat University · Eluru Office (Punjab)
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRIVACY POLICY ============ -->
+  <div id="page-privacy" class="page-section hidden">
+    <div class="card">
+      <h2><i class="fas fa-lock" style="color:#d4a843; margin-right:12px;"></i> Privacy Policy</h2>
+      <p><strong>Effective date:</strong> 1 January 2026</p>
+      <p>Ganapat University Eluru Office (operated by CA Ravi Shankar Sah) values your privacy. This policy describes how we collect, use, and protect your personal information.</p>
+      <h3>1. Information We Collect</h3>
+      <p>We may collect personal details such as name, email address, phone number, and address when you contact us via email, phone, or in person. We also collect non-personal data such as browser type and IP address for analytics.</p>
+      <h3>2. How We Use Information</h3>
+      <p>We use information to provide tax consultancy services, respond to inquiries, improve our services, and send relevant updates. We never sell or rent your personal data to third parties.</p>
+      <h3>3. Data Security</h3>
+      <p>We implement reasonable security measures to protect your data. However, no transmission over the internet is 100% secure.</p>
+      <h3>4. Cookies</h3>
+      <p>We may use cookies to enhance user experience. You can disable cookies in your browser settings.</p>
+      <h3>5. Contact</h3>
+      <p>For any privacy concerns, please contact us at Caravishankar28@gmail.com or +91 9781191674.</p>
+      <p style="margin-top: 1rem; background: #f2f7ff; padding: 0.8rem 1.5rem; border-radius: 40px;"><i class="fas fa-check-circle" style="color:#0b2a4a;"></i>  This policy applies to all interactions with Ganapat University Eluru Office.</p>
+    </div>
+  </div>
+
+  <!-- ============ TERMS & CONDITIONS ============ -->
+  <div id="page-terms" class="page-section hidden">
+    <div class="card">
+      <h2><i class="fas fa-gavel" style="color:#d4a843; margin-right:12px;"></i> Terms & Conditions</h2>
+      <p><strong>Last updated:</strong> 8 July 2026</p>
+      <p>Welcome to Ganapat University Eluru Office. By using our services, you agree to the following terms.</p>
+      <h3>1. Acceptance of Terms</h3>
+      <p>By contacting us or using our consultancy services, you accept these Terms & Conditions in full. If you disagree, you must not use our services.</p>
+      <h3>2. Consultancy Services</h3>
+      <p>CA Ravi Shankar Sah provides tax consultancy, GST, income tax, and audit services. All advice is based on current laws and regulations, but we do not guarantee specific outcomes.</p>
+      <h3>3. User Responsibilities</h3>
+      <p>You agree to provide accurate and complete information. You are responsible for maintaining confidentiality of any data shared with us.</p>
+      <h3>4. Intellectual Property</h3>
+      <p>All content on this website (text, graphics, logos) is the property of Ganapat University Eluru Office. Unauthorized use is prohibited.</p>
+      <h3>5. Limitation of Liability</h3>
+      <p>We are not liable for any indirect, incidental, or consequential damages arising from the use of our services or website.</p>
+      <h3>6. Changes to Terms</h3>
+      <p>We may update these Terms from time to time. Continued use constitutes acceptance of the changes.</p>
+      <p style="margin-top: 1.2rem;"><i class="fas fa-phone"></i>  For questions, contact us at +91 9781191674.</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER with copyright -->
+<footer class="footer">
+  <div>
+    <span style="font-weight:500;">Ganapat University Eluru Office</span> &nbsp;|&nbsp; 
+    <a href="#" data-page="privacy">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="#" data-page="terms">Terms & Conditions</a> &nbsp;|&nbsp;
+    <a href="#" data-page="contact">Contact</a>
+  </div>
+  <div class="copy">
+    <i class="far fa-copyright"></i> 2026 Copyright by Ganapat University Eluru Office. All rights reserved.
+    <br style="display:block; margin:4px 0;" />
+    <span style="font-size:0.8rem; opacity:0.7;">CA Ravi Shankar Sah · 721, WARD NO. 2, MORINDA, RUPNAGAR, PUNJAB 140101</span>
+  </div>
+</footer>
+
+<!-- Simple page navigation JS -->
+<script>
+  (function() {
+    const pages = {
+      home: document.getElementById('page-home'),
+      contact: document.getElementById('page-contact'),
+      privacy: document.getElementById('page-privacy'),
+      terms: document.getElementById('page-terms')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-links a, .footer a[data-page]');
+
+    function showPage(pageId) {
+      // hide all
+      Object.keys(pages).forEach(key => {
+        pages[key].classList.add('hidden');
+      });
+      // show selected
+      if (pages[pageId]) {
+        pages[pageId].classList.remove('hidden');
+      }
+      // update nav active style
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.page === pageId) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.dataset.page;
+        if (page && pages[page]) {
+          showPage(page);
+          // scroll to top smoothly
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // default: home is visible, others hidden (already set in HTML)
+    // but ensure only home is visible if any mismatch
+    showPage('home');
+  })();
+</script>
+
+</body>
+</html>
